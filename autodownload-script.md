@@ -18,3 +18,16 @@ if empty(glob(data_dir . '/plugit.bat'))
         silent execute '!curl -fLo ' . fnamemodify(data_dir . '/plugit.bat', ':p:S') . ' https://github.com/chrnz008/plugit/raw/refs/heads/main/plugit.bat'
 endif
 ```
+- i personally use
+
+``` vim9script
+# plugit
+var plugit_dir = has('win32') ? '~/vimfiles' : '~/.config/vim'
+var plugit_path = plugit_dir .. '/plugit' .. (has('win32') ? '.bat' : '.sh')
+#hardcode path stead of $MYVIMDIR for .vimrc style configs
+if !filereadable(expand(plugit_path))
+	# TODO plugit.sh
+	var plugurl = 'https://github.com/chrnz008/plugit/raw/refs/heads/main/plugit.bat'
+	silent execute '!curl -fLo ' .. fnamemodify(plugit_path, ':p:S') .. ' ' plugurl
+endif
+```
