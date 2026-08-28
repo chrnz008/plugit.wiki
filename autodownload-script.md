@@ -30,4 +30,5 @@ if !filereadable(expand(plugit_path))
 	var plugurl = 'https://github.com/chrnz008/plugit/raw/refs/heads/main/plugit.bat'
 	silent execute '!curl -fLo ' .. fnamemodify(plugit_path, ':p:S') .. ' ' plugurl
 endif
+command -nargs=* Plug execute '!' expand(plugit_path) <q-args>
 ```
